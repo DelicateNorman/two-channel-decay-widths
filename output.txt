@@ -1,0 +1,20 @@
+root endpoint signs [7.99782e-22 +/- 8.13e-28] [-6.90795e-22 +/- 6.88e-28]
+one-channel offset [1.41949744627222884 +/- 3.73e-18]
+alternating upper bound [0.72635026571228353 +/- 4.31e-18]
+one-channel correction [2.758887882122307 +/- 1.17e-16]
+6 one-channel bracket 453602435 453602436 units 1e-9, positive intervals 6
+8 one-channel bracket 423197735 423197736 units 1e-9, positive intervals 7
+16 one-channel bracket 361702103 361702104 units 1e-9, positive intervals 6
+32 one-channel bracket 314279209 314279210 units 1e-9, positive intervals 10
+64 one-channel bracket 277228802 277228803 units 1e-9, positive intervals 5
+128 one-channel bracket 247700552 247700553 units 1e-9, positive intervals 2
+4 modes, squared minimum decay = 5/4
+5 modes, squared minimum decay = 4/3
+6 modes, squared minimum decay > 2209/1600
+23 invalid pole records and 3 wrong brackets rejected
+7 tests of real-polynomial sign passed
+4 reconstructed widths 1.11803398875
+5 reconstructed widths 1.15470053838
+6 reconstructed widths 1.17572217504
+normalized edge integral 6 -2.302991e-10 2.135483e-10
+normalized edge integral 16 -5.146166e-12 3.263005e-10

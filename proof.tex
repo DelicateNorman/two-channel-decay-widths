@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Two decay channels for equally spaced modes},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}OPEN SYSTEMS \quad / \quad COLLECTIVE DECAY}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\D}{\partial}
+\newcommand{\one}{\alpha_{n,1}}
+\newcommand{\two}{\alpha_{n,2}}
+\newcommand{\bst}{b_*}
+{\Huge\bfseries\color{ink}Two decay channels for equally\\[2pt] spaced modes\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}\par
+Equal contributions. Research note for review, 26 December 2026.
+
+\subt{Can sharing both channels improve the slowest decay?}
+In an array of $n$ equally spaced modes coupled to two loss channels, adjust the real couplings to maximize the narrowest amplitude decay rate $\two$. One design sends every other mode to the same channel. We ask how well this simple split works at the first order where competing designs can differ.
+
+With unit frequency spacing, natural logarithms and Euler's constant $\gamma$, our proposed partial bounds are
+\[
+ \boxed{\displaystyle
+ \gamma-1\ \le\ \liminf_{n\to\infty}\Big(\frac{\pi}{\two}-\log n\Big)
+ \ \le\ \limsup_{n\to\infty}\Big(\frac{\pi}{\two}-\log n\Big)
+ \ \le\ \bst-\log 2}
+\]
+where $\bst=1.419497446272\ldots$ is determined by a one-channel edge problem. The upper endpoint is $0.726350265712\ldots$. The split loses at four, five and six modes. We do not know whether it also loses at constant order as $n\to\infty$.
+
+\begin{center}\includegraphics[width=.985\linewidth]{widths.png}\end{center}
+The left panel shows the poles of two four-mode designs. Lines connect corresponding points schematically. The right panel shows how the best one-channel width approaches its asymptotic law.
+
+\page{1 \quad Model, question and results}
+Put $e=(n-1)/2$ and $D=\operatorname{diag}(-e,1-e,\ldots,e)$. Let the mode amplitudes evolve by
+\[
+ \ii\dot u=H u,\qquad H=D-\ii VV^\top,\qquad V\in\R^{n\times r}.
+\]
+This constant effective Hamiltonian is the picket-fence model of equally spaced levels with freely adjustable real loss couplings. The rows contain the amplitudes coupling one level to the $r$ channels. For the ordinary Hermitian norm, $(\|u\|^2)'=-2\|V^\top u\|^2$. In a convention with complex energies $x-\ii\Gamma/2$ the amplitude decay rate is $\Gamma/2$. Repeated poles are allowed. We optimize the spectral rate, so possible polynomial prefactors in time are ignored.
+
+For $n\ge3$ write
+\[
+ \alpha_{n,r}=\sup_{V\in\R^{n\times r}}\min_{\lambda\in\sigma(H)}(-\Im\lambda),
+ \qquad r=1,2,\qquad c_n=\frac{\pi}{\two}-\log n .
+\]
+There is no separate constraint on total coupling strength. Adding the same real carrier frequency to every mode has no effect.
+
+\subt{Question}
+Determine whether $c_n$ converges, and its limit if so. Otherwise determine its lower and upper limits. In particular, do both equal $\bst-\log 2$, the value given by independent optimal one-channel designs on the even and odd index sets?
+
+\subt{Partial results proposed for review}
+\begin{itemize}
+\item Sections 2--4 give a two-channel rate bound and an exact inverse criterion. We find $\alpha_{4,2}=\sqrt5/2$, $\alpha_{5,2}=2/\sqrt3$, and $\alpha_{6,2}>47/40$.
+\item Sections 5--10 give a one-channel endpoint test and the expansion
+\[
+ \frac{\pi}{2\one}=\log n+\bst+
+ \frac{2.758887882122\ldots}{(\log n)^2}+o((\log n)^{-2}).
+\]
+\item Sections 11--13 prove the displayed bounds on $c_n$ using the unwrapped phase at the spectral edge. They permit couplings that change with $n$ and have unequal strengths.
+\end{itemize}
+
+\page{2 \quad A moment bound with a rank constraint}
+Write the poles, counted with multiplicity, as $x_j-\ii\eta_j$. They have $-e\le x_j\le e$ and $\eta_j\ge0$ by taking an eigenvector expectation. The minimum width can be made positive even with one channel by coupling every level. A real eigenvalue would require an eigenvector of $D$ in the kernel of $V^\top$, impossible when all rows are nonzero. Conversely, a zero row gives a real eigenvalue.
+
+In a unitary Schur basis write $H'=D'-\ii C'$ upper triangular, with $D'$ Hermitian and $C'$ positive semidefinite of rank at most $r$. Then $D'_{jj}=x_j$ and $C'_{jj}=\eta_j$. Since the strictly lower part of $H'$ vanishes,
+\[
+ |D'_{jk}|=|C'_{jk}|\quad(j\ne k).
+\]
+If $\min\eta_j=a>0$, write $C'_{jk}=\sqrt{\eta_j\eta_k}\,\langle u_j,u_k\rangle$ for complex unit vectors in dimension $r$. The sum over all $j,k$ of squared inner products is at least $n^2/r$, by applying Cauchy--Schwarz to the at most $r$ nonzero eigenvalues of their Gram matrix, which has trace $n$. Hence
+\[
+ \frac{n(n^2-1)}{12}=\tr D^2
+ =\sum_j x_j^2+\sum_{j\ne k}|C'_{jk}|^2
+ \ \ge\ a^2(n^2/r-n).
+\]
+In particular
+\[
+                  \alpha_{n,r}^2\le\frac{r(n^2-1)}{12(n-r)}. \tag{1}
+\]
+This estimate will be sharp in some small systems. It is much too large for the asymptotic problem.
+
+\subt{Why the rank matters}
+The off-diagonal part of the loss matrix in the Schur basis must fit into the fixed frequency variance. Increasing every coupling indefinitely cannot force all widths to grow. The remaining question is what the fine spacing of the frequencies, beyond their variance, implies for this restriction.
+\page{3 \quad Testing a proposed two-channel spectrum}
+Write $d_j=j-e$ for the original levels, indexed here by $0\le j<n$, and let $Q(z)=\prod_j(z-d_j)$. For a complex monic polynomial $P=A+\ii B$ of degree $n$ with $A,B$ real polynomials, the following conditions are necessary and sufficient for $P$ to be the characteristic polynomial in Section 1 with two channels and no uncoupled level:
+\[
+ \frac{B(d_j)}{Q'(d_j)}>0\quad(0\le j<n),\qquad
+ \mathcal R=B^2-4Q(Q-A)\ \ge0\quad\text{on }\R. \tag{2}
+\]
+No assumption on distinctness of the proposed poles is required.
+
+\subt{Necessity}
+With $K=V^\top(zI-D)^{-1}V$ the determinant identity gives
+\[
+ \frac{P}{Q}=\det(I+\ii K)=1-\det K+\ii\tr K.
+\]
+The residues of $\tr K$ are the squared row lengths. Also
+$\mathcal R=Q^2[(K_{11}-K_{22})^2+4K_{12}^2]$, a sum of two polynomial squares.
+
+\subt{Sufficiency}
+By nonnegativity, $\mathcal R$ has degree at most $2n-2$ if nonzero, since the possible degree $2n-1$ is odd. Write it as $U^2+W^2$ with real polynomials of degree at most $n-1$, taking both zero for the zero case. Indeed all real roots have even multiplicity. Take half of each such multiplicity, one root from each conjugate pair and the positive square root of the leading coefficient to form $U+\ii W$. Set
+\[
+ K=\frac1{2Q}\begin{pmatrix}B+U&W\\ W&B-U\end{pmatrix}.
+\]
+Then $\det K=(Q-A)/Q$ has only simple poles at worst, so the residue matrix at each level has determinant zero. Its positive trace and real symmetry make it positive semidefinite of rank one. Factoring it as $v_jv_j^\top$ gives the rows $v_j^\top$ of a real $V$. There is no polynomial part since $K$ vanishes at infinity. The determinant identity proves the assertion.
+
+\page{4 \quad Finite arrays where mixing helps}
+Try $P=(z+\ii a)^n$ with $a^2$ the bound (1) for two channels. At $n=4$ this gives $a^2=5/4$ and
+\[
+ B(d_j)/(aQ'(d_j))=1,\qquad
+ \mathcal R=(4z^2+1)(4z^2+9)/4.
+\]
+At $n=5$ we have $a^2=4/3$ and the corresponding values are
+\[
+ (32/27,59/54,4/9,59/54,32/27),\qquad
+ \mathcal R=4(513z^6+1800z^4+912z^2+256)/243.
+\]
+Thus (2) realizes the moment bound in both cases. At $n=6$, $a^2=35/24$ instead gives $\mathcal R(0)<0$. That particular pole prescription fails.
+
+\subt{A strict six-mode comparison}
+Use a real $6\times2$ coupling with first three rows
+\[
+ 10^{-5}\begin{pmatrix}
+ -123896&21327\\36456&121330\\52813&-25784
+ \end{pmatrix}
+\]
+and the last three obtained by reversing both the row and column orders of that block. Its exact pole polynomial in \texttt{examples.json} gives $\min\eta_j>47/40$ by the rational test in Section 14.
+
+For two levels with unit separation and one channel, the moment proof still gives $\alpha_{2,1}\le1/2$. For three, $\alpha_{3,1}\le1/\sqrt3$. In each case $(z+\ii a)^n$ with $a$ equal to that bound has real part $Q$ and is realized by the one-channel rule of Section 5. Thus the alternating split with separation two has best minimum $1$ at $n=4,5$ and $2/\sqrt3$ at $n=6$. All are strictly below the mixed designs.
+
+These examples do not indicate the size of a gain at large $n$. The proof for one channel will show how to compare the split at a scale much smaller than the leading rate.
+
+\page{5 \quad The one-channel inverse problem}
+With one channel $V$ the characteristic polynomial is
+\[
+              P=Q+\ii B,\qquad B=Q\sum_j V_j^2/(z-d_j).
+\]
+Conversely if a monic polynomial $P=Q+\ii B$ has all roots strictly in the lower half-plane then $B(d_j)/Q'(d_j)>0$. Indeed the phase of $P$ on the real axis decreases strictly, with derivative
+\[
+            -\sum_j\frac{\eta_j}{(x-x_j)^2+\eta_j^2}.
+\]
+At a zero of $Q$ this equals $-Q'/B$. The positive residues give the real couplings by partial fractions.
+
+\subt{An equal-width trial}
+For $a>0$ let $\D$ denote polynomial differentiation and define
+\[
+                 f_a=\sec(a\D)\,Q .
+\]
+Use the Taylor series through the degree of the operand. If all roots of $f_a$ are real, the polynomial $f_a(z+\ii a)$ has real part $\cos(a\D)f_a=Q$ and all widths exactly $a$. This proves $\one\ge a$.
+
+\subt{A necessary edge sign}
+We also obtain an obstruction even when the widths are allowed to differ:
+\[
+ \boxed{\one>a\quad\Longrightarrow\quad
+ f_a(e-t)<0\text{ for some }0\le t\le3/2.} \tag{3}
+\]
+To see this take a polynomial $P$ with all widths greater than $a$, and write $P(z-\ii a)=U(z)+\ii W(z)$. The shifted polynomial still has all roots strictly below the real axis. In particular $U$ has $n$ distinct real roots alternating with the $n-1$ roots of $W$, by its decreasing phase with total change $n\pi$. Restoring the shift gives
+\[
+                  f_a=U-\tan(a\D)W .
+\]
+At the largest root $y$ of $U$, all derivatives of $W$ up to its degree are positive, by the locations of its roots and its positive leading coefficient. The nonzero Taylor coefficients of $\tan$ are positive by the equation $T'=1+T^2$. Thus $f_a(y)<0$. It remains to locate $y$.
+\page{6 \quad Locating the edge and inverting the cosine}
+Set $\rho_j=e-x_j$. At positive minimum width, $0<\rho_j<2e$ since equality at an endpoint would require the corresponding coordinate vector to be an eigenvector. With every row of $V$ nonzero and $n\ge 2$ this is impossible for a single channel.
+
+For real $m$ define
+\[
+ \Phi(m)=\sum_j\arg(\rho_j-m+\ii\eta_j),\qquad 0<\arg<\pi.
+\]
+This is the increasing unwrapped phase of $P(e-m)$. In the one-channel case $\Phi(0)=\pi/2$, $\Phi(1)=3\pi/2$ since the real part is $Q$. Some $\rho_j$ is less than $3/2$. Otherwise every angle at $m=1$ is strictly less than three times its value at zero by strict concavity of $\arctan$ on the positive axis.
+
+Now replace $\eta_j$ by $\eta_j-a$. The new phase at $m=0$ is less than $\pi/2$, but when $m=\min\rho_j$ it is at least $\pi/2$. Its first crossing of $\pi/2$ gives precisely $y=e-m$ of Section 5, proving (3).
+
+\subt{The inverse as a positive kernel}
+Write $\kappa=\pi/(2a)$. For any polynomial $Q$ we have
+\[
+             f_a(z)=\frac{\kappa}{\pi}\int_{\R}
+             Q(z+u)\sech(\kappa u)\dd u . \tag{4}
+\]
+Indeed the moment generating function of the density is $\sec(\pi t/(2\kappa))$ for $|t|<\kappa$. Substitute $v=\exp(2\kappa u)$ to obtain the beta integral
+\[
+ \frac1\pi\int_0^\infty\frac{v^{p-1}}{1+v}\dd v
+      =\frac1{\sin(\pi p)},\qquad p=\tfrac12+\frac{t}{2\kappa}.
+\]
+Taylor expansion of the polynomial gives (4). The symmetry $f_a(-z)=(-1)^nf_a(z)$ follows as well.
+
+\page{7 \quad The edge integral}
+Take $\kappa=\log n+b$, initially $1.3\le b\le1.6$. Let $g(v)=1/\Gamma(v)$ and
+\[
+ R_n(v)=\frac{n^{-v}}{\Gamma(n)}\,Q(e+v)
+       =\frac{\Gamma(n+v)}{\Gamma(n)n^v}g(v)
+\]
+where values at singularities use the polynomial definition with the exponential factor. Normalize the edge value by a positive factor. Equation (4) becomes
+\[
+ F_{n,b}(t)=\frac{\pi n^t}{2\kappa\Gamma(n)} f_a(e-t)
+      =\int_{\R}\frac{\ee^{-b u}R_n(u-t)}{1+\ee^{-2\kappa u}}\dd u.
+\]
+For $t$ in any fixed compact interval of $[0,\infty)$ the expansion is uniform:
+\[
+ F_{n,b}(t)=F_b(t)+\frac{\pi^2}{24\kappa^2}\big[b g(-t)-g'(-t)\big]
+       +o(\kappa^{-2}),\quad
+ F_b(t)=\int_0^\infty\ee^{-b u}g(u-t)\dd u . \tag{5}
+\]
+
+\subt{Tail bounds}
+Take a fixed integer $M>\sup t+1$ and $n>M$. Isolate $r=0,\ldots,M-1$ in $\prod_{r=0}^{n-1}(r+v)$. Their contribution after fixed factorials is bounded by $C(1+|u|)^M$. For $r\ge M$ use
+\[
+ |r-t+u|\le r-t+|u|\le r\exp((|u|-t)/r).
+\]
+Since $0\le\sum_{r=M}^{n-1}1/r=\log n+O_M(1)\le\log n+1$, this gives
+\[
+ |R_n(u-t)|\le C(1+|u|)^M\ee^{|u|} n^{|u|-u}.
+\]
+For $u<0$ the denominator in $F_{n,b}$ cancels the growing power of $n$. For both signs the full integrand is bounded by $C(1+|u|)^M\exp(-0.3|u|)$. The positive half-line bound for $F_b$ follows by pointwise convergence.
+
+\page{8 \quad The first correction and its sign}
+On $|u|\le 30\log\kappa$ the ratio $\Gamma(n+u-t)/(\Gamma(n)n^{u-t})$ is $1+O((1+\log^2\kappa)/n)$ by Stirling's formula with remainder. Thus on this interval replacing $R_n$ by $g$ costs $o(\kappa^{-2})$ in the integral. The omitted tails of the original integral and the positive tail of $F_b$ cost the same by Section 7. We keep the negative side truncated throughout. To compare with $F_b$, the difference of the smooth step $1/(1+\ee^{-2\kappa u})$ and the positive half-line indicator is odd almost everywhere. Only $|u|\le1$ matters to the stated accuracy. There Taylor expand $\ee^{-bu}g(u-t)$ through first order, with integrated remainder $O(\kappa^{-3})$ against this difference. The first moment of the difference is
+\[
+ -2\int_0^\infty\frac{u}{1+\ee^{2\kappa u}}\dd u
+       =-\frac{\pi^2}{24\kappa^2}
+\]
+by the alternating reciprocal square sum. This proves (5).
+
+\subt{Choosing the constant}
+Define $\bst$ by $F_{\bst}(1)=0$. The integral for $\ee^b F_b(1)$ has strictly negative $b$ derivative since $(u-1)g(u-1)>0$ except at the zeros for $u>0$. The root lies between $1.41949744627222884371$ and $1.41949744627222884372$ by \texttt{constants.py}. Put
+\[
+ J=-\D_b F_b(1)|_{b=\bst}
+   =\int_0^\infty u\ee^{-\bst u}g(u-1)\dd u>0,
+ \qquad C_*=\frac{\pi^2}{24J}.
+\]
+Changing variables and differentiating in $t$ gives
+\[
+             \frac{\dd}{\dd t}\big(\ee^{bt}F_b(t)\big)=\ee^{bt}g(-t).
+\]
+At $b=\bst$, $F_b$ has a unique zero on $[0,3/2]$, at $t=1$, and is positive elsewhere there. Also $(-1)^kF_{\bst}(k)>0$ for every integer $k\ge2$. Indeed the successive integrals of the derivative over unit intervals starting at one alternate with strictly increasing magnitudes by $g(-t-1)=(-t-1)g(-t)$.
+\page{9 \quad Signs throughout the interior}
+A sign at the edge will give a sufficient construction only if enough other signs survive. We show for all large $k\le n/2$, uniformly in the above $b$ interval, that
+\[
+                   (-1)^k f_a(e-k+1/2)>0. \tag{6}
+\]
+At $z=e-k+1/2$, $Q(z)$ has sign $(-1)^k$. Pair the $k$ roots on its right with the nearest $k$ on its left. Then
+\[
+ \frac{Q(z+u)}{Q(z)}
+ =\prod_{j=0}^{k-1}\left(1-\frac{u^2}{(j+1/2)^2}\right)
+  \prod_{j=k}^{n-k-1}\left(1+\frac{u}{j+1/2}\right).
+\]
+The paired product has modulus at most $\cosh(\pi u)$ by the Euler product, or by the corresponding product for $\cos$ at imaginary argument. It is bounded below by a positive absolute constant on $0\le u\le1/4$ by the product at $u=1/4$. Let $S$ be the sum of the unpaired reciprocal distances. Integral comparison gives $S=\log(n/k)+O(1)$ since $k\le n/2$.
+
+The absolute value of the unpaired product is at most $\exp(S|u|)$, and for $0\le u\le1/4$ it is at least $c\exp(Su)$ by $\log(1+x)\ge x-x^2/2$ and summability of the inverse squares. In (4), after dividing out the normalization and $Q(z)$, the interval $[0,1/4]$ therefore contributes at least
+\[
+                    c\int_0^{1/4}\ee^{-(\kappa-S)u}\dd u
+                    \ \gtrsim\ 1/\log k .
+\]
+The rest of $|u|<1/2$ is nonnegative. Beyond this range the absolute contribution is
+\[
+ \le 4\int_{1/2}^\infty\ee^{-(\kappa-S-\pi)u}\dd u
+        =O(k^{-1/2}/\log k)
+\]
+for large $k$. This proves (6) without an assumption about the relative growth of $k$ and $n$.
+
+\page{10 \quad Optimal one-channel rate}
+Write $L=\log n$ and choose $b=\bst+\lambda/L^2$ for fixed real $\lambda$. At $t=1$ we have $g(-1)=0$ and $g'(-1)=-1$. It follows from (5) that
+\[
+ \min_{0\le t\le3/2}F_{n,b}(t)
+ =\frac{1}{L^2}\left(\frac{\pi^2}{24}-\lambda J+o(1)\right). \tag{7}
+\]
+Indeed the minimizing point tends to one by the unique minimum of $F_{\bst}$ on this interval. The uniform expansion has leading term $F_{\bst}\ge0$ and a continuous coefficient of $L^{-2}$ by differentiation under the integral. Evaluating that coefficient at the minimizing point gives the lower bound and testing at one the upper bound.
+
+\subt{Upper and lower tests meet at the same correction}
+If $\lambda<C_*$, (7) and (3) imply $\one\le a$. If $\lambda>C_*$, the sign at $t=1$ is negative. The sign at zero is positive. For each fixed $k=2,\ldots,K$ the sign at $t=k$ is $(-1)^k$ by Sections 7--8. Choose $K$ large enough that (6) holds for every $k>K$, $k\le n/2$. Use those half-integer points for the remaining tests to the center. Reflect the tests by $t\mapsto n-1-t$, using parity of $f_a$ and counting the central test only once if $n$ is even.
+
+For all sufficiently large $n$ these give $n+1$ strictly ordered points with alternating signs. There are $n$ distinct real roots, so Section 5 gives $\one\ge a$. Since $\kappa=\pi/(2a)$, the two implications for arbitrary fixed $\lambda$ on opposite sides of $C_*$ prove
+\[
+               \frac{\pi}{2\one}=\log n+\bst+
+                \frac{C_*}{(\log n)^2}+o((\log n)^{-2}).
+\]
+This argument proves the expansion without requiring equal widths for all optimal designs at finite $n$.
+\page{11 \quad Two channels and a phase budget}
+Return to two channels and write $\rho_j=e-x_j$ indexed so $\rho_1\le\cdots\le\rho_n$, counting multiplicities. Now the endpoints $\rho_j=0$ or $2e$ are possible. Assume the minimum width is $a>0$. Define $\Phi$ as in Section 6, using the actual widths. At each integer $0\le m<n$,
+\[
+                    m\pi\le\Phi(m)\le(m+1)\pi. \tag{8}
+\]
+In particular $\Phi(0)\le\pi$.
+
+\subt{Keeping track of the argument}
+Off the levels, at $z=e-m$, the two real eigenvalues $\lambda_i$ of $K(z)$ from Section 3 give
+\[
+      \Phi(m)=\pi\#\{j:d_j>z\}+\arctan\lambda_1+\arctan\lambda_2 .
+\]
+The principal arctangents give equality at large $z$ by continuity from infinity. At each crossing one eigenvalue diverges from positive to negative infinity as $z$ decreases, and the other has the same finite limit on both sides. This follows in a basis along and perpendicular to the nonzero row $v_j^\top$, since the singular part is $v_jv_j^\top/(z-d_j)$. The jump of the arctangent sum cancels the additional $\pi$. Taking limits gives (8).
+
+\subt{Crude shell count}
+Put $\theta_j=\arg(\rho_j+\ii\eta_j)$, with value $\pi/2$ for $\rho_j=0$. If $\rho_j\ge m+R$ for some $R>0$, concavity of the arctangent gives
+\[
+ \arg(\rho_j-m+\ii\eta_j)\le
+ \frac{\rho_j}{\rho_j-m}\theta_j\le(1+m/R)\theta_j .
+\]
+All remaining angles are below $\pi$. Thus at least $m-1-m/R$ distances are less than $m+R$. Taking $m=j+\lceil2\sqrt j\rceil+4$, $R=2\sqrt j$ gives
+\[
+                        \rho_j\le j+4\sqrt j+5. \tag{9}
+\]
+If $m\ge n$ use $\rho_j\le n-1$ directly.
+
+\page{12 \quad Sharpening the count at the edge}
+The alternating split and Section 10 already imply
+\[
+   \limsup_{n\to\infty}c_n\le\bst-\log2.
+\]
+Indeed the channel blocks have $\lfloor n/2\rfloor,\lceil n/2\rceil$ modes of spacing two. Doubling the level spacing doubles the achievable widths upon multiplying the coupling by $\sqrt2$.
+
+Consider any sequence of two-channel designs within $o(1)$ of optimal in reciprocal rate, so $\pi/a-\log n\le C$. Such a sequence exists by (1), positivity and the definition of supremum. To bound this expression below use (9):
+\[
+ \pi\ge\sum_j\theta_j\ge\sum_{j=1}^n
+                   \arctan\!\left(\frac{a}{j+4\sqrt j+5}\right).
+\]
+This first implies $a\to0$, since any fixed positive lower bound would make the sum diverge. For $a\le1$ the right side is at least $a(\log n-C')$, by summability of $j^{-3/2}$ and $\arctan x\ge x-x^3/3$ for $x\ge0$. Therefore $a\log n\to\pi$ and
+\[
+             \max_j\theta_j=O(a).
+\]
+In fact each baseline angle on the right is at most $a$, and the total excess is at most $\pi-a(\log n-C')=O(a)$.
+
+\subt{A fixed number of slots}
+Fix an integer $m\ge2$ and $\epsilon>0$. The increase of the angles from zero to $m$ coming from $\rho_j\ge m+\epsilon$ is $o(1)$. For a fixed integer $R>m+\epsilon$ there are at most $2(R+1)$ distances $\rho_j\le R$ by (8) at $R$, since each contributes at least $\pi/2$ there. Those between $m+\epsilon$ and $R$ therefore cost $O_{m,\epsilon,R}(a)$ by Section 11. The remaining increase is at most $m\pi/(R-m)$, which can be made arbitrarily small.
+
+As $\Phi(m)-\Phi(0)\ge(m-1)\pi$, there must be at least $m-1$ distances below $m+\epsilon$ for large $n$. Thus for every fixed $j$ we have $\limsup\rho_j\le j+1$.
+
+\page{13 \quad The two-channel constant remains open}
+Divide the edge phase by $a$ and subtract the harmonic sum:
+\[
+ \frac{\pi}{a}-\sum_{j=1}^n\frac1j
+   \ \ge\ \sum_{j=1}^n\left(\frac{\theta_j}{a}-\frac1j\right).
+\]
+Each summand on the right is bounded below by $-Cj^{-3/2}$ uniformly for all sufficiently large $n$ by (9). For fixed $j$ its lower limit is at least
+\[
+                       \frac1{j+1}-\frac1j
+\]
+by the refined count and $\eta_j\ge a$. Extending the summands by zero for $j>n$ and using Fatou's lemma with the summable lower bound gives a total lower limit at least $-1$. Since the harmonic sum minus $\log n$ tends to Euler's constant $\gamma$, we obtain
+\[
+ \boxed{\gamma-1\le\liminf c_n\le\limsup c_n\le\bst-\log 2.}
+\]
+In particular $\two\sim\pi/\log n$. The remaining interval concerns the constant under this reciprocal scaling.
+
+\subt{Where the two arguments lose information}
+The phase count uses the one-sided restrictions at each bare level but not all the polynomial inequalities of Section 3. In the construction, separate channels on alternating levels keep the one-channel obstructions intact within each block. The small arrays of Section 4 allow the poles to move in ways that neither independent block could realize.
+
+The inverse criterion makes the open question accessible by a different route. One could seek polynomials $P_n$ whose roots all lie below the prescribed line, with $\mathcal R$ globally nonnegative and all residue tests satisfied. For a sharp constant this requires a proof for growing $n$, together with a converse applicable to every admissible array. Achieving the split rate at leading order alone does not show that sharing channels has vanishing effect on $c_n$.
+\page{14 \quad Reproducible certificates}
+The finite checks have three independent roles.
+
+\subt{Pole feasibility}
+In \texttt{certificate.py} let the proposed polynomial be $P=A+\ii\sqrt r\,B_0$, where here $r$ denotes a positive rational scale in the file. Use rational coefficients for $A,B_0$. The script checks (2) with $B=\sqrt r\,B_0$ by exact arithmetic. Nonnegativity reduces to leading sign, parity of degree and the absence of real roots of the odd-multiplicity square-free factors. The script separately handles the zero polynomial.
+
+If the record specifies all poles at $-\ii k\sqrt r$ it checks the polynomial identity directly. For a strict bound $\min\eta_j>k\sqrt r$, substitute $z=\ii\sqrt r(u-k)$ into $P$ and multiply by the polynomial with conjugate coefficients. The result has rational coefficients since conjugation changes the sign of every factor $\ii\sqrt r$. Its roots have strictly negative real part exactly in the requested case. All leading Hurwitz minors are checked. See \texttt{examples.json} for the three examples.
+
+\subt{One-channel width brackets}
+The integer script \texttt{edge.py} applies the secant operator by exact Taylor arithmetic at rational trial widths. For each lower endpoint the signs on the edge, selected interior half-integers and their reflections give all real roots. At the upper endpoint it proves strict positivity on $0\le t\le3/2$ by subdivision. On a subinterval $[l,r]$ substitute $(l+ru)/(1+u)$ in the polynomial of degree $n$ and multiply by $(1+u)^n$. All coefficients positive, including degree $n$, certify positivity up to both endpoints. The code clears denominators and rescales $t$ by $10^6$. For example
+\[
+ 0.453602435\le\alpha_{6,1}\le0.453602436,\qquad
+ 0.247700552\le\alpha_{128,1}\le0.247700553.
+\]
+
+\subt{The integral constants}
+In \texttt{constants.py} ball quadrature is applied up to 48. The tail is bounded using $\Gamma(u-1)\ge\ee^{-2}$ on $u\ge48$, by integrating over $[1,2]$. The change of the first moment across the root bracket is bounded by the bracket width times $2\ee^2$, using $|g(u-1)|\le\ee^2$ for $u\ge0$ by the gamma recurrence.
+
+\page{15 \quad Sources and scope}
+\begin{enumerate}
+\item C.\ Jung, M.\ M\"uller and I.\ Rotter, \href{https://arxiv.org/abs/quant-ph/9804020v1}{Phase transitions in open quantum systems}. Equation (5) gives an effective Hamiltonian with channel loss. Section 3 treats equally spaced levels with equal coupling to a single channel. We absorb the overall loss strength into $V$.
+\item N.\ C.\ Ch\'avez, F.\ Mattiotti, J.\ A.\ M\'endez-Berm\'udez, F.\ Borgonovi and G.\ L.\ Celardo, \href{https://arxiv.org/abs/1805.03153v2}{Real and imaginary energy gaps: a comparison between single excitation Superradiance and Superconductivity and robustness to disorder}. See Section 2 for an equally spaced spectrum with a constant all-to-all coupling. The secular equation in that case is related to the one-channel partial fractions.
+\item Y.\ Arlinskii and E.\ Tsekanovskii, \href{https://arxiv.org/abs/math/0602033v1}{Non-self-adjoint Jacobi matrices with a rank one imaginary part}. See Section 5 on inverse spectral problems. In the present optimization the Hermitian spectrum is fixed in advance.
+\item R.\ Kozhan and M.\ Tyaglov, \href{https://arxiv.org/abs/2302.07018v2}{A generalized Hermite--Biehler theorem and non-Hermitian perturbations of Jacobi matrices}. Section 5.3 treats a particular non-Hermitian rank-two perturbation. Its matrix in (5.12) differs from a freely chosen positive semidefinite loss of rank at most two.
+\item I.\ Naki\'c and N.\ Truhar, \href{https://arxiv.org/abs/2612.29484v1}{A shortlist-and-greedy algorithm for damper placement in vibrational systems}. Related motivation from the optimization of a small number of damping devices. The second-order equations and Lyapunov trace objective differ from those here.
+\end{enumerate}
+We did not find the proposed two-channel constant or the one-channel expansion in these works. The bounds and criteria here are submitted for review. The model neglects energy dependence of the coupling and dispersive shifts from a continuum. It asks for no bound on transient interference or on survival from a specified initial state.
+
+\subt{Credit}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with literature, derivations, computation, checking, figures and writing.
+\end{document}
